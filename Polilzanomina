@@ -1,0 +1,28 @@
+INSERT INTO [select b.id,a.Nombre,b.Concepto,b.CuentaContAuto 
+--update NomXPersonal set CuentaContAuto = 'Caso  Personal.UEN Es ''1'' Entonces ''6201-001-0001'' Es ''2'' Entonces ''6101-001-0001'' Fin'
+from NomX		a
+left join NomXPersonal b on a.id=b.ID 
+where Concepto in ('Retroactivo','Retardo Mayor','Retardo Menor','Permiso Hora')
+order by  b.Concepto, a.Nombre] (id,Nombre,Concepto,CuentaContAuto) VALUES
+	 (1,N'Normal',N'Permiso Hora','2017-001-0005'),
+	 (2,N'Finiquito (Renuncia)',N'Retardo Mayor','2017-001-0005'),
+	 (3,N'Liquidacion (Despido)',N'Retardo Mayor','2017-001-0005'),
+	 (1,N'Normal',N'Retardo Mayor','2017-001-0005'),
+	 (2,N'Finiquito (Renuncia)',N'Retardo Menor','2017-001-0005'),
+	 (3,N'Liquidacion (Despido)',N'Retardo Menor','2017-001-0005'),
+	 (1,N'Normal',N'Retardo Menor','2017-001-0005'),
+	 (2,N'Finiquito (Renuncia)',N'Retroactivo',N'Caso  Personal.UEN Es ''1'' Entonces ''6214-001-0058'' Es ''2'' Entonces ''6114-001-0058'' sino ''6214-001-0058'' Fin'),
+	 (3,N'Liquidacion (Despido)',N'Retroactivo',N'Caso  Personal.UEN Es ''1'' Entonces ''6214-001-0058'' Es ''2'' Entonces ''6114-001-0058'' sino ''6214-001-0058'' Fin'),
+	 (1,N'Normal',N'Retroactivo',N'Caso  Personal.UEN Es ''1'' Entonces ''6214-001-0058'' Es ''2'' Entonces ''6114-001-0058'' Fin');
+
+
+
+select b.id,a.Nombre,b.Concepto,b.CuentaContAuto 
+--update NomXPersonal set CuentaContAuto = 'Caso  Personal.UEN Es ''1'' Entonces ''6201-001-0001'' Es ''2'' Entonces ''6101-001-0001'' Fin'
+from NomX		a
+left join NomXPersonal b on a.id=b.ID 
+where Concepto in ('Retroactivo','Retardo Mayor','Retardo Menor','Permiso Hora')
+order by  b.Concepto, a.Nombre
+
+--select * from MovTipoContAuto where Modulo = 'NOM' and Clave ='Nomina'
+
